@@ -1,11 +1,6 @@
 [tools]
-rust = { version = "1.98.1", profile = "default" }
-hk = { version = "2.4.0", postinstall = "hk install --mise", depends = ["pkl"] }
-pkl = "0.31.0"
-actionlint = "1.7.12"
+rust = { version = "1.100.1", components = "clippy,rustfmt" }
 git-cliff = "2.13.1"
-cargo-dist = "0.32.0"
-release-plz = "0.3.159"
 "github:charmbracelet/freeze" = "0.2.2"
 "github:facebookincubator/scrut" = "0.4.3"
 
@@ -14,16 +9,6 @@ run = "cargo build --release"
 
 [tasks.test]
 run = "cargo test"
-
-[tasks.lint]
-description = "clippy (pedantic, warnings as errors) + rustfmt check"
-run = ["cargo clippy --all-targets -- -D warnings", "cargo fmt --check"]
-
-[tasks.fmt]
-run = "cargo fmt"
-
-[tasks.check]
-depends = ["lint", "test", "test-integration"]
 
 [tasks.test-integration]
 description = "Run the scrut end-to-end suites, one process per document"
@@ -34,3 +19,6 @@ run = "export PATH=\"$PWD/target/release:$PATH\"; printf '%s\\n' tests/scrut/*.m
 description = "Render the README previews into docs/preview"
 depends = ["build"]
 run = "docs/preview/render.sh"
+
+[tasks.loqui]
+file = "git::https://github.com/srnnkls/loqui.git//bin/loqui?ref=5ff3928ce414ec42aef90f5cb76af7ef5f0eed9c"

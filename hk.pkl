@@ -1,38 +1,19 @@
-amends "package://github.com/jdx/hk/releases/download/v2.4.0/hk@2.4.0#/Config.pkl"
+amends "package://github.com/jdx/hk/releases/download/v2.14.0/hk@2.14.0#/Config.pkl"
+import ".loqui/hk/gate.pkl"
+import ".loqui/hk/rust.pkl"
+import ".loqui/hk/rust-release.pkl" as rustRelease
+import ".loqui/hk/bash.pkl"
 
-local rustGlob = List("src/**/*.rs", "Cargo.toml", "Cargo.lock")
-
-local fast = new Mapping<String, Step> {
-  ["fmt"] {
-    glob = rustGlob
-    check = "cargo fmt --check"
-    fix = "cargo fmt"
-  }
-  ["clippy"] {
-    glob = rustGlob
-    check = "cargo clippy --all-targets -- -D warnings"
-  }
-}
-
-hooks {
-  ["pre-commit"] {
-    fix = true
-    stage = true
-    fail_on_fix = true
-    stash = "none"
-    steps = new { ...fast }
-  }
-  ["check"] {
-    steps = new {
-      ...fast
-      ["test"] {
-        glob = rustGlob
-        check = "cargo test"
-      }
-      ["integration"] {
-        glob = List("src/**/*.rs", "assets/**", "tests/scrut/*", "Cargo.toml", "Cargo.lock")
-        check = "mise run test-integration"
-      }
+hooks = gate.standard(
+  new Mapping<String, Step> { ...rust.fast; ...rustRelease.fast; ...bash.fast },
+  new Mapping<String, Step> {
+    ...rust.heavy
+    ...rustRelease.heavy
+    ...bash.heavy
+    ["scrut"] {
+      glob = List("**/*.rs", "assets/**", "tests/scrut/*", "Cargo.toml", "Cargo.lock")
+      check = "mise run test-integration"
     }
-  }
-}
+  },
+  new Mapping<String, Step> { ...rust.fixers; ...rustRelease.fixers; ...bash.fixers }
+)
