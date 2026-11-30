@@ -9,7 +9,7 @@ use super::{Mode, Rgb};
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Config {
+pub(crate) struct Config {
     pub line: Line,
     pub appearance: Appearance,
     pub palette: Palettes,
@@ -21,7 +21,7 @@ pub struct Config {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Line {
+pub(crate) struct Line {
     pub sections: Vec<String>,
     pub separator: String,
     pub gap: String,
@@ -30,20 +30,20 @@ pub struct Line {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Appearance {
+pub(crate) struct Appearance {
     pub mode: Mode,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Palettes {
+pub(crate) struct Palettes {
     pub dark: BTreeMap<String, Rgb>,
     pub light: BTreeMap<String, Rgb>,
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Section {
+pub(crate) struct Section {
     #[serde(default = "enabled")]
     pub enabled: bool,
     #[serde(default)]
@@ -66,14 +66,14 @@ pub struct Section {
 
 #[derive(Debug, Deserialize)]
 #[serde(untagged)]
-pub enum Icon {
+pub(crate) enum Icon {
     Fixed(String),
     Mapped(IconMap),
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct IconMap {
+pub(crate) struct IconMap {
     pub state: String,
     #[serde(default)]
     pub at: Option<BTreeMap<String, String>>,
@@ -85,14 +85,14 @@ pub struct IconMap {
 
 /// `"exit"`, or `{ marker = "…" }`.
 #[derive(Debug)]
-pub enum Acknowledge {
+pub(crate) enum Acknowledge {
     Exit,
     Marker(String),
 }
 
 /// `"always"`, a rank, or a claim table.
 #[derive(Debug)]
-pub enum Fit {
+pub(crate) enum Fit {
     Always,
     Rank(i64),
     Claim(Claim),
@@ -100,7 +100,7 @@ pub enum Fit {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Claim {
+pub(crate) struct Claim {
     pub rank: i64,
     #[serde(default)]
     pub grow: bool,
@@ -112,14 +112,14 @@ pub struct Claim {
 
 /// A palette name, or a literal `#rrggbb`.
 #[derive(Debug, Clone)]
-pub enum Colour {
+pub(crate) enum Colour {
     Named(String),
     Literal(Rgb),
 }
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Herdr {
+pub(crate) struct Herdr {
     pub enabled: bool,
     pub inside: String,
     pub pane: String,
@@ -128,7 +128,7 @@ pub struct Herdr {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Events {
+pub(crate) struct Events {
     pub enabled: bool,
     #[serde(default)]
     pub command: Vec<String>,
@@ -143,7 +143,7 @@ pub struct Events {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Claude {
+pub(crate) struct Claude {
     pub effort: String,
     #[serde(default)]
     pub settings: Option<PathBuf>,

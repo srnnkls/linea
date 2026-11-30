@@ -5,7 +5,7 @@ use jiff::{SignedDuration, Timestamp};
 use serde_json::Value;
 
 #[derive(Debug, Clone, PartialEq)]
-pub struct Session {
+pub(crate) struct Session {
     pub id: SessionId,
     pub model: Model,
     /// The working directory, as Claude Code reports it.
@@ -17,42 +17,42 @@ pub struct Session {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct SessionId(String);
+pub(crate) struct SessionId(String);
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Model {
+pub(crate) struct Model {
     pub name: String,
     pub id: String,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct ContextUse {
+pub(crate) struct ContextUse {
     pub used: Tokens,
     pub size: Tokens,
     pub percent: i64,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Tokens(pub f64);
+pub(crate) struct Tokens(pub f64);
 
 /// A reasoning effort level; never empty.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Effort(String);
+pub(crate) struct Effort(String);
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct PromptCache {
+pub(crate) struct PromptCache {
     /// When the cache goes cold, once Claude Code has seen it warm.
     pub expires: Option<Timestamp>,
     pub misses: u64,
 }
 
 impl SessionId {
-    pub fn is_empty(&self) -> bool {
+    pub(crate) fn is_empty(&self) -> bool {
         self.0.is_empty()
     }
 
     /// The id as a file name: anything but ASCII letters, digits and dashes becomes `_`.
-    pub fn file_name(&self) -> String {
+    pub(crate) fn file_name(&self) -> String {
         let name: String = self
             .0
             .chars()
@@ -69,12 +69,12 @@ impl SessionId {
 }
 
 impl Effort {
-    pub fn new(level: impl Into<String>) -> Option<Self> {
+    pub(crate) fn new(level: impl Into<String>) -> Option<Self> {
         let level = level.into();
         (!level.is_empty()).then_some(Self(level))
     }
 
-    pub fn as_str(&self) -> &str {
+    pub(crate) fn as_str(&self) -> &str {
         &self.0
     }
 }
@@ -82,12 +82,12 @@ impl Effort {
 impl Session {
     /// The session with a configured effort level where it reports none.
     #[must_use]
-    pub fn or_effort(self, configured: impl FnOnce() -> Option<Effort>) -> Self {
+    pub(crate) fn or_effort(self, configured: impl FnOnce() -> Option<Effort>) -> Self {
         let effort = self.effort.or_else(configured);
         Self { effort, ..self }
     }
 
-    pub fn parse(input: &Value) -> Self {
+    pub(crate) fn parse(input: &Value) -> Self {
         let effort = match present(input, &["effort"]) {
             Some(Value::Object(effort)) => effort.get("level").filter(|v| is_present(v)),
             other => other,
@@ -150,7 +150,7 @@ fn text(value: &Value) -> String {
 }
 
 fn string(input: &Value, path: &[&str]) -> String {
-    present(input, path).map(text).unwrap_or_default()
+    present(input, path).map_or_default(text)
 }
 
 fn number(input: &Value, path: &[&str]) -> Option<f64> {

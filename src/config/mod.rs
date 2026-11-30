@@ -13,10 +13,10 @@ use serde_json::Value;
 
 use crate::template::Template;
 
-pub use load::{DEFAULTS, load};
+pub(crate) use load::{DEFAULTS, load};
 
 #[derive(Debug, Clone)]
-pub struct Config {
+pub(crate) struct Config {
     pub line: LineStyle,
     /// The sections drawn, in drawing order.
     pub sections: Vec<Section>,
@@ -29,7 +29,7 @@ pub struct Config {
 }
 
 #[derive(Debug, Clone)]
-pub struct LineStyle {
+pub(crate) struct LineStyle {
     pub separator: String,
     /// Between a section's icon and its text.
     pub gap: String,
@@ -38,10 +38,10 @@ pub struct LineStyle {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord, Hash)]
-pub struct SectionName(String);
+pub(crate) struct SectionName(String);
 
 #[derive(Debug, Clone)]
-pub struct Section {
+pub(crate) struct Section {
     pub name: SectionName,
     pub source: Source,
     pub icon: Icon,
@@ -53,14 +53,14 @@ pub struct Section {
 
 /// Where a section's text comes from.
 #[derive(Debug, Clone)]
-pub enum Source {
+pub(crate) enum Source {
     BuiltIn(BuiltIn),
     Template(Template),
     Hook(Hook),
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum BuiltIn {
+pub(crate) enum BuiltIn {
     Model,
     Effort,
     Project,
@@ -74,7 +74,7 @@ pub enum BuiltIn {
 
 /// A shell command whose first line of output is the section's text.
 #[derive(Debug, Clone)]
-pub struct Hook {
+pub(crate) struct Hook {
     pub command: String,
     pub refresh: SignedDuration,
     pub timeout: SignedDuration,
@@ -83,7 +83,7 @@ pub struct Hook {
 }
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum Icon {
+pub(crate) enum Icon {
     Bare,
     Fixed(String),
     Mapped(IconMap),
@@ -91,7 +91,7 @@ pub enum Icon {
 
 /// An icon picked by the value of a named state.
 #[derive(Debug, Clone, PartialEq)]
-pub struct IconMap {
+pub(crate) struct IconMap {
     /// A path into the status JSON or `linea`, such as `context_window.used_percentage`.
     pub state: String,
     pub rule: IconRule,
@@ -100,7 +100,7 @@ pub struct IconMap {
 }
 
 #[derive(Debug, Clone, PartialEq)]
-pub enum IconRule {
+pub(crate) enum IconRule {
     /// The icon of the highest threshold at or below a numeric state; thresholds ascend.
     At(Vec<(f64, String)>),
     /// The icon for exactly this value.
@@ -108,24 +108,24 @@ pub enum IconRule {
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Rgb(pub u8, pub u8, pub u8);
+pub(crate) struct Rgb(pub u8, pub u8, pub u8);
 
 /// A section's colour under each appearance.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub struct Shade {
+pub(crate) struct Shade {
     pub dark: Rgb,
     pub light: Rgb,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
-pub enum Appearance {
+pub(crate) enum Appearance {
     Dark,
     Light,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Deserialize)]
 #[serde(rename_all = "lowercase")]
-pub enum Mode {
+pub(crate) enum Mode {
     /// Follows the macOS appearance.
     Auto,
     Dark,
@@ -134,7 +134,7 @@ pub enum Mode {
 
 /// How a section claims its columns. Lower ranks claim first.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub enum Fit {
+pub(crate) enum Fit {
     /// Always drawn; its columns are taken before any ranked section.
     Always,
     /// Drawn while it fits.
@@ -153,7 +153,7 @@ pub enum Fit {
 
 /// Where the pane section reads herdr from.
 #[derive(Debug, Clone)]
-pub struct Herdr {
+pub(crate) struct Herdr {
     pub enabled: bool,
     /// Set to `1` inside a herdr pane.
     pub inside: String,
@@ -164,14 +164,14 @@ pub struct Herdr {
 
 /// Whether events go out when an emitting section's text changes, and where.
 #[derive(Debug, Clone)]
-pub enum Events {
+pub(crate) enum Events {
     Off,
     On(Sink),
 }
 
 /// The command events go to.
 #[derive(Debug, Clone)]
-pub struct Sink {
+pub(crate) struct Sink {
     pub program: String,
     pub args: Vec<String>,
     /// Rendered as the event the command reads on stdin.
@@ -184,7 +184,7 @@ pub struct Sink {
 
 /// How the events command signals that it took an event.
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
-pub enum Acknowledgement {
+pub(crate) enum Acknowledgement {
     /// Its output contains this text.
     Marker(String),
     /// It exits with status zero.
@@ -193,14 +193,14 @@ pub enum Acknowledgement {
 
 /// Where the effort level comes from when the session reports none.
 #[derive(Debug, Clone)]
-pub struct Claude {
+pub(crate) struct Claude {
     pub effort: String,
     /// The settings.json holding `effortLevel`; unset follows `CLAUDE_CONFIG_DIR`.
     pub settings: Option<PathBuf>,
 }
 
 #[derive(Debug, thiserror::Error)]
-pub enum Error {
+pub(crate) enum Error {
     #[error("{}: {source}", path.display())]
     Read {
         path: PathBuf,
@@ -248,7 +248,7 @@ const TIMEOUT: SignedDuration = SignedDuration::from_secs(5);
 
 impl SectionName {
     #[cfg(test)]
-    pub fn new(name: impl Into<String>) -> Self {
+    pub(crate) fn new(name: impl Into<String>) -> Self {
         Self(name.into())
     }
 }
@@ -260,7 +260,7 @@ impl fmt::Display for SectionName {
 }
 
 impl Shade {
-    pub fn under(self, appearance: Appearance) -> Rgb {
+    pub(crate) fn under(self, appearance: Appearance) -> Rgb {
         match appearance {
             Appearance::Dark => self.dark,
             Appearance::Light => self.light,
@@ -278,7 +278,7 @@ impl Rgb {
 
 impl IconMap {
     /// The icon for a state's value.
-    pub fn pick(&self, state: Option<&Value>) -> Option<&str> {
+    pub(crate) fn pick(&self, state: Option<&Value>) -> Option<&str> {
         let picked = match (&self.rule, state) {
             (IconRule::At(thresholds), Some(value)) => value.as_f64().and_then(|value| {
                 thresholds
@@ -301,7 +301,7 @@ impl IconMap {
 }
 
 impl Fit {
-    pub fn requires(&self) -> Option<&SectionName> {
+    pub(crate) fn requires(&self) -> Option<&SectionName> {
         match self {
             Self::Always => None,
             Self::Ranked { requires, .. } | Self::Grow { requires, .. } => requires.as_ref(),
@@ -310,7 +310,7 @@ impl Fit {
 }
 
 impl BuiltIn {
-    pub const NAMES: [&str; 9] = [
+    pub(crate) const NAMES: [&str; 9] = [
         "model",
         "effort",
         "project",
@@ -322,7 +322,7 @@ impl BuiltIn {
         "context",
     ];
 
-    pub fn name(&self) -> &'static str {
+    pub(crate) fn name(&self) -> &'static str {
         match self {
             Self::Model => "model",
             Self::Effort => "effort",

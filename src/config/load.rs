@@ -7,10 +7,10 @@ use toml::{Table, Value};
 
 use super::{Config, Error, raw};
 
-pub const DEFAULTS: &str = include_str!("../../assets/config/default.toml");
+pub(crate) const DEFAULTS: &str = include_str!("../../assets/config/default.toml");
 
 /// The defaults with every file that applies to `dir` merged over them.
-pub fn load(global: Option<&Path>, dir: &Path) -> Result<Config, Error> {
+pub(crate) fn load(global: Option<&Path>, dir: &Path) -> Result<Config, Error> {
     let mut merged = parse(DEFAULTS, "defaults")?;
     for path in global
         .map(Path::to_owned)
