@@ -1,11 +1,6 @@
 [tools]
-rust = { version = "1.98.1", profile = "default" }
-hk = { version = "2.4.0", postinstall = "hk install --mise", depends = ["pkl"] }
-pkl = "0.31.0"
-actionlint = "1.7.12"
+rust = { version = "1.100.1", components = "clippy,rustfmt" }
 git-cliff = "2.13.1"
-cargo-dist = "0.32.0"
-release-plz = "0.3.159"
 "github:charmbracelet/freeze" = "0.2.2"
 "github:facebookincubator/scrut" = "0.4.3"
 
@@ -15,22 +10,20 @@ run = "cargo build --release"
 [tasks.test]
 run = "cargo test"
 
-[tasks.lint]
-description = "clippy (pedantic, warnings as errors) + rustfmt check"
-run = ["cargo clippy --all-targets -- -D warnings", "cargo fmt --check"]
-
-[tasks.fmt]
-run = "cargo fmt"
-
-[tasks.check]
-depends = ["lint", "test", "test-integration"]
-
 [tasks.test-integration]
 description = "Run the scrut end-to-end suites, one process per document"
 depends = ["build"]
-run = "export PATH=\"$PWD/target/release:$PATH\"; printf '%s\\n' tests/scrut/*.md | xargs -P0 -n1 scrut test"
+run = '''
+# Git exports GIT_DIR and its kin to hooks; left set, the suites' git commands act on this repository.
+unset $(git rev-parse --local-env-vars)
+export PATH="$PWD/target/release:$PATH"
+printf '%s\n' tests/scrut/*.md | xargs -P0 -n1 scrut test
+'''
 
 [tasks.preview]
 description = "Render the README previews into docs/preview"
 depends = ["build"]
 run = "docs/preview/render.sh"
+
+[tasks.loqui]
+file = "git::https://github.com/srnnkls/loqui.git//bin/loqui?ref=15f3a4cfbfce383ffb5fe7ef3e8d83fbebed3b35"

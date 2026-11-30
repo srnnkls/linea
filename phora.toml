@@ -13,7 +13,67 @@ include = ["crates/jiff/src/**"]
 [sources.claude-code-statusline]
 url = "https://code.claude.com/docs/en/statusline.md"
 
+[sources.loqui-common]
+repo = "srnnkls/loqui"
+root = "blueprints/common"
+rev = "15f3a4cfbfce383ffb5fe7ef3e8d83fbebed3b35"
+
+[sources.loqui-rust]
+repo = "srnnkls/loqui"
+root = "blueprints/rust"
+rev = "15f3a4cfbfce383ffb5fe7ef3e8d83fbebed3b35"
+
+[sources.loqui-rust-release]
+repo = "srnnkls/loqui"
+root = "blueprints/rust-release"
+rev = "15f3a4cfbfce383ffb5fe7ef3e8d83fbebed3b35"
+
+[sources.loqui-bash]
+repo = "srnnkls/loqui"
+root = "blueprints/bash"
+rev = "15f3a4cfbfce383ffb5fe7ef3e8d83fbebed3b35"
+
 [targets.resources]
 path = "resources"
 layout = "by-source"
 sources = ["gitoxide", "jiff", "claude-code-statusline"]
+
+[targets.loqui]
+path = "."
+
+[targets.loqui.sources.loqui-common]
+collapse = false
+take = [
+  { "gate.pkl" = ".loqui/hk/gate.pkl" },
+  { "mise.toml" = ".config/mise/conf.d/loqui.toml" },
+]
+
+[targets.loqui.sources.loqui-rust]
+collapse = false
+take = [
+  { "hk.pkl" = ".loqui/hk/rust.pkl" },
+  { "lints.toml" = ".loqui/rust/lints.toml" },
+  { "rustfmt.toml" = "rustfmt.toml" },
+  { "clippy.toml" = "clippy.toml" },
+]
+
+[targets.loqui.sources.loqui-rust-release]
+collapse = false
+take = [
+  { "hk.pkl" = ".loqui/hk/rust-release.pkl" },
+  { "cliff.toml" = ".loqui/rust-release/cliff.toml" },
+  { "dist/release.yml" = ".loqui/rust-release/release.yml" },
+  { "release-plz.yml" = ".github/workflows/release-plz.yml" },
+  { "mise.toml" = ".config/mise/conf.d/loqui-rust-release.toml" },
+]
+
+[targets.loqui.sources.loqui-bash]
+collapse = false
+take = [
+  { "hk.pkl" = ".loqui/hk/bash.pkl" },
+  { "shellcheckrc" = ".shellcheckrc" },
+  { "mise.toml" = ".config/mise/conf.d/loqui-bash.toml" },
+]
+
+[targets.loqui.hooks]
+on_change = ["mise run loqui merge-lints"]

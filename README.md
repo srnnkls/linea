@@ -178,6 +178,7 @@ settings = "~/.claude/settings.json"   # unset follows CLAUDE_CONFIG_DIR
 ## Development
 
 ```sh
-mise run check     # clippy, rustfmt, unit and scrut tests
-mise run preview   # re-render docs/preview (needs ImageMagick); LINEA_PREVIEW_FONT and LINEA_PREVIEW_FAMILY pick the font
+mise run loqui:check  # the hk gate CI and pre-push run: rustfmt, clippy, unit and scrut tests, shellcheck, actionlint
+mise run loqui:fix    # apply the formatters
+mise run preview      # re-render docs/preview (needs ImageMagick); LINEA_PREVIEW_FONT and LINEA_PREVIEW_FAMILY pick the font
 ```

@@ -11,7 +11,7 @@ use crate::{
 };
 
 /// An environment variable, with an empty value counting as unset.
-pub fn var(name: &str) -> Option<String> {
+pub(crate) fn var(name: &str) -> Option<String> {
     env::var(name).ok().filter(|value| !value.is_empty())
 }
 
@@ -25,7 +25,7 @@ fn xdg_base(value: Option<OsString>, fallback: Option<PathBuf>) -> Option<PathBu
 
 /// The global linea.toml: `LINEA_CONFIG`, else `linea/linea.toml` under
 /// `XDG_CONFIG_HOME`, else under `~/.config`, as on Linux.
-pub fn global_config() -> Option<PathBuf> {
+pub(crate) fn global_config() -> Option<PathBuf> {
     match var("LINEA_CONFIG") {
         Some(path) => Some(PathBuf::from(path)),
         None => xdg_base(
@@ -37,20 +37,20 @@ pub fn global_config() -> Option<PathBuf> {
 }
 
 /// `linea` under `XDG_CACHE_HOME`, else under the platform's cache directory.
-pub fn cache_dir() -> Option<PathBuf> {
+pub(crate) fn cache_dir() -> Option<PathBuf> {
     xdg_base(env::var_os("XDG_CACHE_HOME"), dirs::cache_dir()).map(|base| base.join("linea"))
 }
 
 /// Where the line is drawn.
 #[derive(Debug, Clone)]
-pub struct Terminal {
+pub(crate) struct Terminal {
     pub columns: i64,
     pub appearance: Appearance,
     pub zone: TimeZone,
 }
 
 impl Terminal {
-    pub fn observe(mode: Mode) -> Self {
+    pub(crate) fn observe(mode: Mode) -> Self {
         Self {
             columns: columns(),
             appearance: appearance(mode),
@@ -61,11 +61,11 @@ impl Terminal {
 
 /// The herdr pane the session runs in.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Pane(pub String);
+pub(crate) struct Pane(pub String);
 
 impl Pane {
     /// The pane, while the session runs inside a herdr that is up.
-    pub fn observe(herdr: &config::Herdr) -> Option<Self> {
+    pub(crate) fn observe(herdr: &config::Herdr) -> Option<Self> {
         let inside = var(&herdr.inside).is_some_and(|flag| flag == "1");
         let live = var(&herdr.socket).is_some_and(|socket| std::path::Path::new(&socket).exists());
         if herdr.enabled && inside && live {
@@ -77,7 +77,7 @@ impl Pane {
 }
 
 /// The environment, for templates to read; an entry that is not UTF-8 is left out.
-pub fn vars() -> BTreeMap<String, String> {
+pub(crate) fn vars() -> BTreeMap<String, String> {
     env::vars_os()
         .filter_map(|(name, value)| Some((name.into_string().ok()?, value.into_string().ok()?)))
         .collect()
@@ -95,7 +95,7 @@ fn columns() -> i64 {
 }
 
 /// Whether an executable of this name is on `PATH`.
-pub fn on_path(name: &str) -> bool {
+pub(crate) fn on_path(name: &str) -> bool {
     use std::os::unix::fs::PermissionsExt;
     env::var_os("PATH").is_some_and(|path| {
         env::split_paths(&path).any(|dir| {
@@ -106,7 +106,7 @@ pub fn on_path(name: &str) -> bool {
 }
 
 /// The configured effort level, for a session that reports none.
-pub fn effort(claude: &config::Claude) -> Option<Effort> {
+pub(crate) fn effort(claude: &config::Claude) -> Option<Effort> {
     if let Some(level) = var(&claude.effort) {
         return Effort::new(level);
     }

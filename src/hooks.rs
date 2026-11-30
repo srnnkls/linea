@@ -21,11 +21,11 @@ use crate::{
     session::{Session, SessionId},
 };
 
-pub const SUBCOMMAND: &str = "refresh";
+pub(crate) const SUBCOMMAND: &str = "refresh";
 
 /// What a detached child needs to run one hook.
 #[derive(Debug, Serialize, Deserialize)]
-pub struct Refresh {
+pub(crate) struct Refresh {
     pub cache: PathBuf,
     pub section: String,
     pub command: String,
@@ -37,11 +37,11 @@ pub struct Refresh {
 
 /// Each hook section's last output, by section name.
 #[derive(Debug, Clone, Default)]
-pub struct HookOutputs(BTreeMap<SectionName, String>);
+pub(crate) struct HookOutputs(BTreeMap<SectionName, String>);
 
 impl HookOutputs {
     /// Reads every hook section's cached output, starting refreshes for stale ones.
-    pub fn read(config: &Config, session: &Session, input: &str) -> Self {
+    pub(crate) fn read(config: &Config, session: &Session, input: &str) -> Self {
         Self(
             config
                 .sections
@@ -57,7 +57,7 @@ impl HookOutputs {
         )
     }
 
-    pub fn get(&self, section: &SectionName) -> Option<&str> {
+    pub(crate) fn get(&self, section: &SectionName) -> Option<&str> {
         self.0.get(section).map(String::as_str)
     }
 }
@@ -97,7 +97,7 @@ fn start(refresh: &Refresh) -> std::io::Result<()> {
 }
 
 /// The detached child: runs the hook within its timeout and caches the first line it prints.
-pub fn refresh(refresh: &Refresh) {
+pub(crate) fn refresh(refresh: &Refresh) {
     let output = run(refresh).unwrap_or_default();
     let partial = beside(&refresh.cache, ".partial");
     if fs::write(&partial, output).is_ok() {
