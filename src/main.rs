@@ -1,3 +1,5 @@
+//! Claude Code status line: reads the session JSON on stdin and prints one line of coloured fields fitted to the terminal width.
+
 mod child;
 mod config;
 mod events;

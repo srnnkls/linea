@@ -22,11 +22,11 @@ use crate::{
     template::Scope,
 };
 
-pub const SUBCOMMAND: &str = "deliver";
+pub(crate) const SUBCOMMAND: &str = "deliver";
 
 /// What a detached child needs to deliver one event.
 #[derive(Debug, Serialize, Deserialize)]
-pub struct Delivery {
+pub(crate) struct Delivery {
     pub record: PathBuf,
     /// The emitting sections' texts, joined: the state this event reports.
     pub state: String,
@@ -70,7 +70,7 @@ impl Record {
 }
 
 /// The state the emitting sections report: their texts in drawing order, an absent one as empty.
-pub fn state(config: &config::Config, parts: &[Part]) -> Option<String> {
+pub(crate) fn state(config: &config::Config, parts: &[Part]) -> Option<String> {
     let texts: Vec<&str> = config
         .sections
         .iter()
@@ -86,7 +86,7 @@ pub fn state(config: &config::Config, parts: &[Part]) -> Option<String> {
 }
 
 /// Sends an event when the state changed since the command last acknowledged it.
-pub fn send(
+pub(crate) fn send(
     events: &Events,
     state: Option<&str>,
     scope: &Scope,
@@ -129,7 +129,7 @@ pub fn send(
 }
 
 /// The detached child: hands the body to the command and records whether it acknowledged it.
-pub fn deliver(delivery: &Delivery) {
+pub(crate) fn deliver(delivery: &Delivery) {
     let Ok(mut command) = Command::new(&delivery.program)
         .args(&delivery.args)
         .stdin(Stdio::piped())

@@ -1,7 +1,7 @@
 //! The project and branch a session works in, read through gix.
 
 #[derive(Debug, Clone, Default, PartialEq, Eq)]
-pub struct Workspace {
+pub(crate) struct Workspace {
     /// The main worktree's directory name, else the directory's own.
     pub project: String,
     /// The checked-out branch; empty on a detached head or outside a repository.
@@ -9,7 +9,7 @@ pub struct Workspace {
 }
 
 impl Workspace {
-    pub fn locate(dir: &str) -> Self {
+    pub(crate) fn locate(dir: &str) -> Self {
         let Ok(repo) = gix::discover_with_environment_overrides(dir) else {
             return Self {
                 project: basename(dir).to_owned(),
