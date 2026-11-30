@@ -20,7 +20,8 @@ line() {
 }
 
 shoot() {
-  printf '%s' "$(line "$2" "$3")" >"${scratch}/$1.ansi"
+  rendered=$(line "$2" "$3")
+  printf '%s' "${rendered}" >"${scratch}/$1.ansi"
   freeze --execute "cat ${scratch}/$1.ansi" --output "${scratch}/$1.png" \
     --font.file "${font}" --font.family "${family}" --font.size 14 --background "$4" \
     --padding 40 --margin 0 --border.radius 0 --window=false </dev/null
