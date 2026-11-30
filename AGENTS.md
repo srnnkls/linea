@@ -16,11 +16,12 @@ Functional core, imperative shell. `main` is the composition root: it reads each
 ## Commands
 
 ```sh
-mise run check   # clippy (pedantic, -D warnings), rustfmt check, unit and scrut tests
+mise run loqui:check  # the hk gate CI and pre-push run: rustfmt, clippy, unit and scrut tests, shellcheck, actionlint
+mise run loqui:fix    # apply the formatters
 mise run test-integration  # tests/scrut: end-to-end runs of the binary
-mise run build   # release binary at target/release/linea
-mise run preview # re-render the README images in docs/preview
-phora sync       # reference sources into resources/
+mise run build        # release binary at target/release/linea
+mise run preview      # re-render the README images in docs/preview
+phora sync            # reference sources into resources/
 ```
 
 ## Releases
