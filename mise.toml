@@ -13,7 +13,12 @@ run = "cargo test"
 [tasks.test-integration]
 description = "Run the scrut end-to-end suites, one process per document"
 depends = ["build"]
-run = "export PATH=\"$PWD/target/release:$PATH\"; printf '%s\\n' tests/scrut/*.md | xargs -P0 -n1 scrut test"
+run = '''
+# Git exports GIT_DIR and its kin to hooks; left set, the suites' git commands act on this repository.
+unset $(git rev-parse --local-env-vars)
+export PATH="$PWD/target/release:$PATH"
+printf '%s\n' tests/scrut/*.md | xargs -P0 -n1 scrut test
+'''
 
 [tasks.preview]
 description = "Render the README previews into docs/preview"
