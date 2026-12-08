@@ -8,7 +8,7 @@
 
 ## About
 
-A status line for Claude Code: model, effort, project, branch, herdr pane, session time, prompt cache and context use, fitted to the terminal width.
+A status line for Claude Code: model, effort, project, branch, hc terminal, session time, prompt cache and context use, fitted to the terminal width.
 
 <img src="docs/preview/dark.png" alt="linea in a dark terminal" width="872">
 <img src="docs/preview/light.png" alt="linea in a light terminal" width="872">
@@ -68,7 +68,7 @@ A colour name has to exist in both palettes. A key that does not apply to its se
 
 ### Sections
 
-The built-in sections are `model`, `effort`, `project`, `branch`, `pane`, `duration`, `cache`, `cache_misses` and `context`. Each takes:
+The built-in sections are `model`, `effort`, `project`, `branch`, `terminal`, `duration`, `cache`, `cache_misses` and `context`. Each takes:
 
 | Key | Meaning |
 | --- | --- |
@@ -162,12 +162,11 @@ Events are off by default. Enabled, sections with `emit = true` send an event wh
 ### Integrations
 
 ```toml
-# The pane section shows only inside a running herdr.
-[herdr]
+# The terminal section shows only inside an hc terminal while the core runs.
+[hc]
 enabled = true
-inside = "HERDR_ENV"
-pane = "HERDR_PANE_ID"
-socket = "HERDR_SOCKET_PATH"
+terminal = "HC_TERMINAL_ID"
+socket = "HC_TERMINAL_SOCKET"
 
 # Where the effort level comes from when the session reports none.
 [claude]

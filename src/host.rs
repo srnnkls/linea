@@ -59,17 +59,16 @@ impl Terminal {
     }
 }
 
-/// The herdr pane the session runs in.
+/// The hc terminal the session runs in.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Pane(pub String);
+pub struct HcTerminal(pub String);
 
-impl Pane {
-    /// The pane, while the session runs inside a herdr that is up.
-    pub fn observe(herdr: &config::Herdr) -> Option<Self> {
-        let inside = var(&herdr.inside).is_some_and(|flag| flag == "1");
-        let live = var(&herdr.socket).is_some_and(|socket| std::path::Path::new(&socket).exists());
-        if herdr.enabled && inside && live {
-            var(&herdr.pane).map(Self)
+impl HcTerminal {
+    /// The terminal, while the session runs inside an hc whose core is up.
+    pub fn observe(hc: &config::Hc) -> Option<Self> {
+        let live = var(&hc.socket).is_some_and(|socket| std::path::Path::new(&socket).exists());
+        if hc.enabled && live {
+            var(&hc.terminal).map(Self)
         } else {
             None
         }

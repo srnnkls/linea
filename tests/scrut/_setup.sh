@@ -5,7 +5,7 @@ isolate() {
 		TMPDIR="$PWD/tmp" TZ=UTC COLUMNS=100
 	# Exported empty, which linea reads as unset: an unset does not outlive a scrut block.
 	for name in LINEA_CONFIG CLAUDE_CONFIG_DIR CLAUDE_CODE_EFFORT_LEVEL \
-		HERDR_ENV HERDR_PANE_ID HERDR_SOCKET_PATH; do
+		HC_TERMINAL_ID HC_TERMINAL_SOCKET; do
 		export "$name="
 	done
 	mkdir -p "$TMPDIR"

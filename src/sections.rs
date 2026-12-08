@@ -9,7 +9,7 @@ use crate::{
     config::{Appearance, BuiltIn, Config, Icon, Source},
     format,
     hooks::HookOutputs,
-    host::Pane,
+    host::HcTerminal,
     line::Part,
     session::Session,
     template::Scope,
@@ -25,14 +25,14 @@ impl BuiltInTexts {
         built_ins: &[BuiltIn],
         session: &Session,
         workspace: &Workspace,
-        pane: Option<&Pane>,
+        hc_terminal: Option<&HcTerminal>,
         zone: &TimeZone,
     ) -> Self {
         Self(
             built_ins
                 .iter()
                 .filter_map(|built_in| {
-                    text(built_in, session, workspace, pane, zone)
+                    text(built_in, session, workspace, hc_terminal, zone)
                         .map(|text| (built_in.name(), text))
                 })
                 .collect(),
@@ -102,7 +102,7 @@ fn text(
     built_in: &BuiltIn,
     session: &Session,
     workspace: &Workspace,
-    pane: Option<&Pane>,
+    hc_terminal: Option<&HcTerminal>,
     zone: &TimeZone,
 ) -> Option<String> {
     let present = |text: String| Some(text).filter(|text| !text.is_empty());
@@ -114,7 +114,7 @@ fn text(
             .map(|effort| effort.as_str().to_owned()),
         BuiltIn::Project => present(workspace.project.clone()),
         BuiltIn::Branch => present(workspace.branch.clone()),
-        BuiltIn::Pane => pane.map(|Pane(pane)| pane.clone()),
+        BuiltIn::Terminal => hc_terminal.map(|HcTerminal(id)| id.clone()),
         BuiltIn::Duration => present(format::elapsed(session.elapsed)),
         BuiltIn::Cache { format } => session
             .cache

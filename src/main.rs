@@ -18,7 +18,7 @@ use serde_json::Value;
 
 use crate::{
     hooks::HookOutputs,
-    host::{Pane, Terminal},
+    host::{HcTerminal, Terminal},
     sections::BuiltInTexts,
     session::Session,
     template::Scope,
@@ -81,14 +81,14 @@ fn status_line(raw: &str) -> String {
     let session = parsed.or_effort(|| host::effort(&config.claude));
     let terminal = Terminal::observe(config.mode);
     let workspace = Workspace::locate(&session.dir);
-    let pane = Pane::observe(&config.herdr);
+    let hc_terminal = HcTerminal::observe(&config.hc);
     let outputs = HookOutputs::read(&config, &session, raw);
 
     let texts = BuiltInTexts::new(
         &config.built_ins,
         &session,
         &workspace,
-        pane.as_ref(),
+        hc_terminal.as_ref(),
         &terminal.zone,
     );
     let scope = Scope::new(&input, &texts.for_templates(), host::vars(), &terminal.zone);

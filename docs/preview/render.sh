@@ -15,7 +15,7 @@ fi
 line() {
   jq -c --arg dir "$scratch/linea" '.workspace.current_dir = $dir' "$here/session.json" |
     env LINEA_CONFIG="$here/$1.toml" COLUMNS="$2" TZ=UTC \
-      HERDR_ENV=1 HERDR_PANE_ID=wK0:p1 HERDR_SOCKET_PATH=/ XDG_CACHE_HOME="$scratch" \
+      HC_TERMINAL_ID=t7 HC_TERMINAL_SOCKET=/ XDG_CACHE_HOME="$scratch" \
       "$linea"
 }
 

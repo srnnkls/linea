@@ -32,11 +32,11 @@ $ mkdir app && cat > session.json <<'JSON'
 With the defaults, nothing is sent.
 
 ```scrut
-$ HERDR_PANE_ID=w1:p1 linea < session.json > /dev/null; sleep 0.3; ls tmp | wc -l | tr -d ' '
+$ HC_TERMINAL_ID=t1 linea < session.json > /dev/null; sleep 0.3; ls tmp | wc -l | tr -d ' '
 0
 ```
 
-The global config sends the model and the effort to limen as a StatusLine hook event, while `HERDR_PANE_ID` is set.
+The global config sends the model and the effort to limen as a StatusLine hook event, while `HC_TERMINAL_ID` is set.
 
 ```scrut
 $ mkdir -p config/linea && cat > config/linea/linea.toml <<'TOML'
@@ -48,14 +48,14 @@ $ mkdir -p config/linea && cat > config/linea/linea.toml <<'TOML'
 > command = ["limen", "hook", "claude"]
 > body = '''{"hook_event_name":"StatusLine","model":{{ model.id | default("") | tojson }},"effort":{{ ("" if linea.effort == "default" else linea.effort) | tojson }},"session_id":{{ session_id | default(none) | tojson }},"transcript_path":{{ transcript_path | default(none) | tojson }},"cwd":{{ cwd | default(none) | tojson }}}'''
 > acknowledge = { marker = '"received":true' }
-> requires = "HERDR_PANE_ID"
+> requires = "HC_TERMINAL_ID"
 > TOML
 ```
 
 The first render sends the state; the record holds it once acknowledged.
 
 ```scrut
-$ HERDR_PANE_ID=w1:p1 linea < session.json > /dev/null; until grep -qs ' ok$' tmp/linea-events.s1; do sleep 0.1; done; cat tmp/linea-events.s1 events
+$ HC_TERMINAL_ID=t1 linea < session.json > /dev/null; until grep -qs ' ok$' tmp/linea-events.s1; do sleep 0.1; done; cat tmp/linea-events.s1 events
 Opus/high ok
 {"hook_event_name":"StatusLine","model":"claude-opus","effort":"high","session_id":"s1","transcript_path":"/t.jsonl","cwd":null}
 ```
@@ -63,12 +63,12 @@ Opus/high ok
 The same state is not sent again; a changed one is.
 
 ```scrut
-$ HERDR_PANE_ID=w1:p1 linea < session.json > /dev/null; sleep 0.3; wc -l < events | tr -d ' '
+$ HC_TERMINAL_ID=t1 linea < session.json > /dev/null; sleep 0.3; wc -l < events | tr -d ' '
 1
 ```
 
 ```scrut
-$ jq '.effort.level = "low"' session.json | HERDR_PANE_ID=w1:p1 linea > /dev/null; until grep -qs '^Opus/low ok$' tmp/linea-events.s1; do sleep 0.1; done; tail -n 1 events | jq -r .effort
+$ jq '.effort.level = "low"' session.json | HC_TERMINAL_ID=t1 linea > /dev/null; until grep -qs '^Opus/low ok$' tmp/linea-events.s1; do sleep 0.1; done; tail -n 1 events | jq -r .effort
 low
 ```
 
@@ -80,7 +80,7 @@ linea-events.s1
 ```
 
 ```scrut
-$ printf 'events.enabled = false\n' > app/linea.local.toml && jq '.session_id = "s3"' session.json | HERDR_PANE_ID=w1:p1 linea > /dev/null; sleep 0.3; ls tmp
+$ printf 'events.enabled = false\n' > app/linea.local.toml && jq '.session_id = "s3"' session.json | HC_TERMINAL_ID=t1 linea > /dev/null; sleep 0.3; ls tmp
 linea-events.s1
 ```
 

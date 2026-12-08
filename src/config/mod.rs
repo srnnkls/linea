@@ -23,7 +23,7 @@ pub struct Config {
     /// Every built-in section, drawn or not, for templates to read.
     pub built_ins: Vec<BuiltIn>,
     pub mode: Mode,
-    pub herdr: Herdr,
+    pub hc: Hc,
     pub events: Events,
     pub claude: Claude,
 }
@@ -65,7 +65,7 @@ pub enum BuiltIn {
     Effort,
     Project,
     Branch,
-    Pane,
+    Terminal,
     Duration,
     Cache { format: String },
     CacheMisses,
@@ -151,14 +151,13 @@ pub enum Fit {
     },
 }
 
-/// Where the pane section reads herdr from.
+/// Where the terminal section reads hc from.
 #[derive(Debug, Clone)]
-pub struct Herdr {
+pub struct Hc {
     pub enabled: bool,
-    /// Set to `1` inside a herdr pane.
-    pub inside: String,
-    pub pane: String,
-    /// Names the socket that exists while herdr runs.
+    /// Names the hc terminal id.
+    pub terminal: String,
+    /// Names the core's socket, which exists while hc runs.
     pub socket: String,
 }
 
@@ -315,7 +314,7 @@ impl BuiltIn {
         "effort",
         "project",
         "branch",
-        "pane",
+        "terminal",
         "duration",
         "cache",
         "cache_misses",
@@ -328,7 +327,7 @@ impl BuiltIn {
             Self::Effort => "effort",
             Self::Project => "project",
             Self::Branch => "branch",
-            Self::Pane => "pane",
+            Self::Terminal => "terminal",
             Self::Duration => "duration",
             Self::Cache { .. } => "cache",
             Self::CacheMisses => "cache_misses",
@@ -342,7 +341,7 @@ impl BuiltIn {
             "effort" => Self::Effort,
             "project" => Self::Project,
             "branch" => Self::Branch,
-            "pane" => Self::Pane,
+            "terminal" => Self::Terminal,
             "duration" => Self::Duration,
             "cache" => Self::Cache {
                 format: section
@@ -404,11 +403,10 @@ impl TryFrom<raw::Config> for Config {
             sections,
             built_ins,
             mode: raw.appearance.mode,
-            herdr: Herdr {
-                enabled: raw.herdr.enabled,
-                inside: raw.herdr.inside,
-                pane: raw.herdr.pane,
-                socket: raw.herdr.socket,
+            hc: Hc {
+                enabled: raw.hc.enabled,
+                terminal: raw.hc.terminal,
+                socket: raw.hc.socket,
             },
             events: events(raw.events)?,
             claude: Claude {

@@ -14,7 +14,7 @@ pub struct Config {
     pub appearance: Appearance,
     pub palette: Palettes,
     pub sections: BTreeMap<String, Section>,
-    pub herdr: Herdr,
+    pub hc: Hc,
     pub events: Events,
     pub claude: Claude,
 }
@@ -119,10 +119,9 @@ pub enum Colour {
 
 #[derive(Debug, Deserialize)]
 #[serde(deny_unknown_fields)]
-pub struct Herdr {
+pub struct Hc {
     pub enabled: bool,
-    pub inside: String,
-    pub pane: String,
+    pub terminal: String,
     pub socket: String,
 }
 

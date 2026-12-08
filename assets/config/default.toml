@@ -3,7 +3,7 @@
 
 [line]
 # Sections drawn, left to right.
-sections = ["model", "effort", "project", "branch", "pane", "duration", "cache", "cache_misses", "context"]
+sections = ["model", "effort", "project", "branch", "terminal", "duration", "cache", "cache_misses", "context"]
 separator = "  "
 # Between a section's icon and its text.
 gap = " "
@@ -49,8 +49,8 @@ icon = "\uF126"
 colour = "green"
 fit = { rank = 3, grow = true, min = 24, requires = "project" }
 
-[sections.pane]
-icon = "\uEAE3"
+[sections.terminal]
+icon = "\uEA85"
 colour = "grey"
 fit = 4
 
@@ -80,12 +80,11 @@ state = "context_window.used_percentage"
 default = "\U000F0130"
 at = { 0 = "\U000F0130", 7 = "\U000F0A9E", 19 = "\U000F0A9F", 32 = "\U000F0AA0", 44 = "\U000F0AA1", 57 = "\U000F0AA2", 69 = "\U000F0AA3", 82 = "\U000F0AA4", 100 = "\U000F0AA5" }
 
-# The pane section shows only inside a running herdr.
-[herdr]
+# The terminal section shows only inside an hc terminal while the core runs.
+[hc]
 enabled = true
-inside = "HERDR_ENV"
-pane = "HERDR_PANE_ID"
-socket = "HERDR_SOCKET_PATH"
+terminal = "HC_TERMINAL_ID"
+socket = "HC_TERMINAL_SOCKET"
 
 # Off by default. Enabled, a change in the text of a section with
 # `emit = true` sends `body`, rendered as a template, to `command` on stdin;
