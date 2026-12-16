@@ -16,8 +16,10 @@ Functional core, imperative shell. `main` is the composition root: it reads each
 ## Commands
 
 ```sh
-mise run check   # clippy (pedantic, -D warnings), rustfmt check, unit and scrut tests
-mise run test-integration  # tests/scrut: end-to-end runs of the binary
+hk check --all   # the loqui gate: managed files, tool lock, workflows, clippy, rustfmt, cargo-deny, unit and scrut tests
+hk fix --all     # formatters and fixers
+mise run test:scrut  # tests/scrut: end-to-end runs of the binary
+gens sync        # rewrite the files loqui manages from gens.ncl
 mise run build   # release binary at target/release/linea
 mise run preview # re-render the README images in docs/preview
 phora sync       # reference sources into resources/

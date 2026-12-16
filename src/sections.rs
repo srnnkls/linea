@@ -18,10 +18,10 @@ use crate::{
 
 /// Each built-in section's text, by name; absent where it has nothing to show.
 #[derive(Debug, Clone, Default)]
-pub struct BuiltInTexts(BTreeMap<&'static str, String>);
+pub(crate) struct BuiltInTexts(BTreeMap<&'static str, String>);
 
 impl BuiltInTexts {
-    pub fn new(
+    pub(crate) fn new(
         built_ins: &[BuiltIn],
         session: &Session,
         workspace: &Workspace,
@@ -44,7 +44,7 @@ impl BuiltInTexts {
     }
 
     /// Every built-in's text for templates, an absent one as empty.
-    pub fn for_templates(&self) -> BTreeMap<&'static str, String> {
+    pub(crate) fn for_templates(&self) -> BTreeMap<&'static str, String> {
         BuiltIn::NAMES
             .iter()
             .map(|name| (*name, self.0.get(name).cloned().unwrap_or_default()))
@@ -54,7 +54,7 @@ impl BuiltInTexts {
 
 /// The configured sections that have something to show, in drawing order. A
 /// template that renders empty, or fails to render, leaves its section out.
-pub fn parts(
+pub(crate) fn parts(
     config: &Config,
     texts: &BuiltInTexts,
     outputs: &HookOutputs,

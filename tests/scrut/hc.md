@@ -1,9 +1,13 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Run inside hc
 
 The terminal section shows only inside an hc terminal while the core runs: a terminal id and an existing socket.
 
 ```scrut
-$ . "$TESTDIR/_setup.sh" && isolate && line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
+$ line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
 ```
 
 ```scrut

@@ -2,7 +2,7 @@
 name = "linea"
 version = "0.2.0"
 edition = "2024"
-rust-version = "1.98"
+rust-version = "1.100"
 description = "Claude Code status line"
 license = "MIT"
 repository = "https://github.com/srnnkls/linea"
@@ -28,7 +28,26 @@ core-foundation-sys = "0.8.7"
 zbus = { version = "5", default-features = false, features = ["blocking-api", "async-io"] }
 
 [lints.clippy]
-pedantic = { level = "warn", priority = -1 }
+pedantic = { level = "deny", priority = -1 }
+allow_attributes = "deny"
+allow_attributes_without_reason = "deny"
+dbg_macro = "warn"
+expect_used = "warn"
+mem_forget = "warn"
+multiple_unsafe_ops_per_block = "deny"
+todo = "deny"
+undocumented_unsafe_blocks = "deny"
+unimplemented = "deny"
+unwrap_used = "warn"
+
+[lints.rust]
+elided_lifetimes_in_paths = "warn"
+missing_docs = "warn"
+trivial_numeric_casts = "warn"
+unnameable_types = "warn"
+unreachable_pub = "warn"
+unsafe_op_in_unsafe_fn = "deny"
+unused_qualifications = "warn"
 
 [profile.release]
 lto = true
@@ -36,6 +55,7 @@ codegen-units = 1
 
 [profile.dist]
 inherits = "release"
+lto = "thin"
 
 [package.metadata.dist]
 dist = true

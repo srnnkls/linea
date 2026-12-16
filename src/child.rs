@@ -10,7 +10,7 @@ use std::{
 use serde::{Serialize, de::DeserializeOwned};
 
 /// Starts `linea <subcommand>` in its own process group and hands it `message`.
-pub fn detach(subcommand: &str, message: &impl Serialize) -> io::Result<()> {
+pub(crate) fn detach(subcommand: &str, message: &impl Serialize) -> io::Result<()> {
     let message = serde_json::to_vec(message)?;
     let mut child = Command::new(std::env::current_exe()?)
         .arg(subcommand)
@@ -26,7 +26,7 @@ pub fn detach(subcommand: &str, message: &impl Serialize) -> io::Result<()> {
 }
 
 /// The message a detached child was started with.
-pub fn receive<T: DeserializeOwned>() -> Option<T> {
+pub(crate) fn receive<T: DeserializeOwned>() -> Option<T> {
     let mut message = Vec::new();
     io::stdin().read_to_end(&mut message).ok()?;
     serde_json::from_slice(&message).ok()

@@ -12,17 +12,17 @@ use crate::{format, session::Tokens};
 
 /// A template source that parses.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Template(String);
+pub(crate) struct Template(String);
 
 /// Everything templates and icon states read: built once per render, then
 /// shared by every section and the events body.
-pub struct Scope {
+pub(crate) struct Scope {
     env: Environment<'static>,
     base: Map<String, Value>,
 }
 
 impl Template {
-    pub fn parse(source: &str) -> Result<Self, String> {
+    pub(crate) fn parse(source: &str) -> Result<Self, String> {
         Environment::new()
             .template_from_str(source)
             .map(|_| Self(source.to_owned()))
@@ -31,7 +31,7 @@ impl Template {
 }
 
 impl Scope {
-    pub fn new(
+    pub(crate) fn new(
         input: &Value,
         linea: &BTreeMap<&'static str, String>,
         vars: BTreeMap<String, String>,
@@ -40,11 +40,10 @@ impl Scope {
         let mut env = Environment::new();
         env.set_undefined_behavior(UndefinedBehavior::Chainable);
         env.add_filter("tokens", |n: Option<f64>| {
-            n.map(|n| format::tokens(Tokens(n))).unwrap_or_default()
+            n.map_or_default(|n| format::tokens(Tokens(n)))
         });
         env.add_filter("duration", |ms: Option<f64>| {
-            ms.map(|ms| format::elapsed(SignedDuration::from_millis(floor(ms))))
-                .unwrap_or_default()
+            ms.map_or_default(|ms| format::elapsed(SignedDuration::from_millis(floor(ms))))
         });
         let zone = zone.clone();
         env.add_filter(
@@ -52,8 +51,9 @@ impl Scope {
             move |seconds: Option<f64>, pattern: Option<String>| {
                 seconds
                     .and_then(|seconds| Timestamp::from_second(floor(seconds)).ok())
-                    .map(|at| format::time(at, pattern.as_deref().unwrap_or("%H:%M"), &zone))
-                    .unwrap_or_default()
+                    .map_or_default(|at| {
+                        format::time(at, pattern.as_deref().unwrap_or("%H:%M"), &zone)
+                    })
             },
         );
 
@@ -77,7 +77,7 @@ impl Scope {
     }
 
     /// The value at a dotted path, such as `context_window.used_percentage` or `linea.effort`.
-    pub fn lookup(&self, path: &str) -> Option<&Value> {
+    pub(crate) fn lookup(&self, path: &str) -> Option<&Value> {
         let mut keys = path.split('.');
         let first = self.base.get(keys.next()?)?;
         keys.try_fold(first, |value, key| value.get(key))
@@ -85,7 +85,7 @@ impl Scope {
     }
 
     /// The template rendered and trimmed; `output` is a hook's text, when the section has one.
-    pub fn render(
+    pub(crate) fn render(
         &self,
         template: &Template,
         output: Option<&str>,

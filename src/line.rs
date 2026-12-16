@@ -10,7 +10,7 @@ const HOLD_AT_LEAST: i64 = 4;
 
 /// A section with something to show, ready to be fitted.
 #[derive(Debug, Clone, PartialEq, Eq)]
-pub struct Part {
+pub(crate) struct Part {
     pub name: SectionName,
     pub colour: Rgb,
     pub icon: String,
@@ -88,7 +88,7 @@ impl Budget {
 /// ranked parts then claim theirs from the lowest rank up while they fit. A
 /// growing part holds up to its `min` at its rank and, once every rank is
 /// placed, takes whatever is left, cut short with an ellipsis.
-pub fn render(parts: &[Part], columns: i64, style: &LineStyle) -> String {
+pub(crate) fn render(parts: &[Part], columns: i64, style: &LineStyle) -> String {
     let separator = len(&style.separator);
     let always: Vec<&Part> = parts
         .iter()
