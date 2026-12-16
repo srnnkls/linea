@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [0.2.1](https://github.com/srnnkls/linea/compare/v0.2.0...v0.2.1) - 2026-12-16
+
+### Miscellaneous Tasks
+
+- Take the gate, CI and scrut shell from loqui through gens ([#15](https://github.com/srnnkls/linea/pull/15))
+- *(release)* Open release PRs with the release App's token ([#13](https://github.com/srnnkls/linea/pull/13))
+
+
 ## [0.2.0](https://github.com/srnnkls/linea/compare/v0.1.3...v0.2.0) - 2026-12-08
 
 ### Features
