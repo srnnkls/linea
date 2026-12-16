@@ -1,13 +1,17 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Template a section
 
 A section's `template` renders Claude Code's status JSON, the built-in section texts under `linea` and the environment under `env`.
 
 ```scrut
-$ . "$TESTDIR/_setup.sh" && isolate && line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
+$ line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
 ```
 
 ```scrut
-$ git init -q -b main app && git -C app -c user.name=T -c user.email=t@t -c commit.gpgsign=false commit -q --allow-empty -m init
+$ git init -q -b main app && git -C app commit -q --allow-empty -m init
 ```
 
 ```scrut
@@ -74,7 +78,7 @@ $ cat > app/linea.local.toml <<'TOML'
 ```
 
 ```scrut
-$ line < session.json
+$ TZ=UTC line < session.json
 45k 01:02 31 Oct UTC
 ```
 

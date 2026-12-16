@@ -21,3 +21,13 @@ let loqui = import loqui in
   cargo-deny.licenses.allow = loqui.rust.cargo-deny.licenses.allow @ ["MPL-2.0", "Zlib"],
 }
 & loqui.cli
+& {
+  # Empty, which linea reads as unset, so the caller's session reaches no document.
+  scrut.environment = {
+    CLAUDE_CODE_EFFORT_LEVEL = "",
+    CLAUDE_CONFIG_DIR = "",
+    HC_TERMINAL_ID = "",
+    HC_TERMINAL_SOCKET = "",
+    LINEA_CONFIG = "",
+  },
+}

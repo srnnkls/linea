@@ -8,4 +8,9 @@ export HOME="$home" XDG_CONFIG_HOME="$home/.config" XDG_CACHE_HOME="$home/.cache
   XDG_DATA_HOME="$home/.local/share" XDG_STATE_HOME="$home/.local/state" GIT_CONFIG_NOSYSTEM=1
 mkdir -p "$XDG_CONFIG_HOME" "$XDG_CACHE_HOME" "$XDG_DATA_HOME" "$XDG_STATE_HOME"
 [ -f "$home/.gitconfig" ] || printf '[user]\n\tname = scrut\n\temail = scrut@example.invalid\n[init]\n\tdefaultBranch = main\n' >"$home/.gitconfig"
+export CLAUDE_CODE_EFFORT_LEVEL=""
+export CLAUDE_CONFIG_DIR=""
+export HC_TERMINAL_ID=""
+export HC_TERMINAL_SOCKET=""
+export LINEA_CONFIG=""
 exec "${SCRUT_DEFAULT_SHELL:-/bin/bash}" "$@"

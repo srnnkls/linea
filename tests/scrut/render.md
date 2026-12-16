@@ -1,15 +1,19 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Render the line
 
 linea reads Claude Code's status JSON on stdin and draws one line, fitted to `COLUMNS`.
 
 ```scrut
-$ . "$TESTDIR/_setup.sh" && isolate && line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
+$ line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
 ```
 
 ASCII icons keep the expected lines readable; the context icon reads `context_window.used_percentage` and steps through digits.
 
 ```scrut
-$ mkdir -p config/linea && cat > config/linea/linea.toml <<'TOML'
+$ mkdir -p "$XDG_CONFIG_HOME/linea" && cat > "$XDG_CONFIG_HOME/linea/linea.toml" <<'TOML'
 > sections.model.icon = "M"
 > sections.effort.icon = "E"
 > sections.project.icon = "P"
@@ -52,7 +56,7 @@ M Opus  E high  P plain  D 01:02  C 31 Oct 20:00  X 3  2 45k/200k (22%)
 Inside a repository the project is the repository's name, and the branch follows it. A linked worktree still shows the main repository's name.
 
 ```scrut
-$ git init -q -b main dotfiles && git -C dotfiles -c user.name=T -c user.email=t@t -c commit.gpgsign=false commit -q --allow-empty -m init
+$ git init -q -b main dotfiles && git -C dotfiles commit -q --allow-empty -m init
 ```
 
 ```scrut
@@ -95,6 +99,6 @@ M Opus  E low  P plain  2 45k/200k (22%)
 ```
 
 ```scrut
-$ mkdir .claude && echo '{"effortLevel": "medium"}' > .claude/settings.json && line < session.json
+$ mkdir "$HOME/.claude" && echo '{"effortLevel": "medium"}' > "$HOME/.claude/settings.json" && line < session.json
 M Opus  E medium  P plain  2 45k/200k (22%)
 ```

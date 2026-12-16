@@ -1,9 +1,13 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Configure the line
 
 linea merges the global `linea.toml`, then `linea.toml` and `linea.local.toml` in every directory from `/` down to the session's, over its built-in defaults.
 
 ```scrut
-$ . "$TESTDIR/_setup.sh" && isolate && line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
+$ line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
 ```
 
 ```scrut
@@ -19,7 +23,7 @@ $ mkdir -p work/app && cat > session.json <<'JSON'
 The global file sets the icons for everything below.
 
 ```scrut
-$ mkdir -p config/linea && cat > config/linea/linea.toml <<'TOML'
+$ mkdir -p "$XDG_CONFIG_HOME/linea" && cat > "$XDG_CONFIG_HOME/linea/linea.toml" <<'TOML'
 > sections.model.icon = "M"
 > sections.project.icon = "P"
 > sections.context.icon = "%"

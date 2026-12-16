@@ -1,9 +1,13 @@
+---
+shell: tests/scrut/fixture
+---
+
 # Run a hook
 
 A section with `run` shows the first line its command prints. The line never waits for it: the first render starts a detached refresh, and later renders show the cached output.
 
 ```scrut
-$ . "$TESTDIR/_setup.sh" && isolate && line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
+$ line() { linea | sed 's/\x1b\[[0-9;]*m//g'; }
 ```
 
 ```scrut
@@ -34,7 +38,7 @@ M Opus
 ```
 
 ```scrut
-$ until [ -s cache/linea/hooks/greet.s1 ]; do sleep 0.1; done; line < session.json
+$ until [ -s "$XDG_CACHE_HOME/linea/hooks/greet.s1" ]; do sleep 0.1; done; line < session.json
 M Opus  G s1 in app as greet
 ```
 
@@ -66,7 +70,7 @@ M Opus
 ```
 
 ```scrut
-$ until [ -e cache/linea/hooks/slow.s1 ]; do sleep 0.1; done; wc -c < cache/linea/hooks/slow.s1 | tr -d ' '; line < session.json
+$ until [ -e "$XDG_CACHE_HOME/linea/hooks/slow.s1" ]; do sleep 0.1; done; wc -c < "$XDG_CACHE_HOME/linea/hooks/slow.s1" | tr -d ' '; line < session.json
 0
 M Opus
 ```
@@ -79,7 +83,7 @@ M Opus
 ```
 
 ```scrut
-$ until [ -e cache/linea/hooks/broken.s1 ]; do sleep 0.1; done; wc -c < cache/linea/hooks/broken.s1 | tr -d ' '; line < session.json
+$ until [ -e "$XDG_CACHE_HOME/linea/hooks/broken.s1" ]; do sleep 0.1; done; wc -c < "$XDG_CACHE_HOME/linea/hooks/broken.s1" | tr -d ' '; line < session.json
 0
 M Opus
 ```
