@@ -1,31 +1,25 @@
 [tools]
-rust = { version = "1.98.1", profile = "default" }
-hk = { version = "2.4.0", postinstall = "hk install --mise", depends = ["pkl"] }
+rust = { version = "1.100.1", profile = "default", components = ["clippy", "rustfmt"] }
+hk = "2.14.0"
 pkl = "0.31.0"
-actionlint = "1.7.12"
 git-cliff = "2.13.1"
-cargo-dist = "0.32.0"
-release-plz = "0.3.159"
+cargo-dist = "0.34.0"
+release-plz = "0.4.3"
 "github:charmbracelet/freeze" = "0.2.2"
 "github:facebookincubator/scrut" = "0.4.3"
+cargo-deny = "0.22.0"
+jactionlint = "2.7.1"
+shellcheck = "0.11.0"
+uv = "0.13.9"
 
 [tasks.build]
 run = "cargo build --release"
 
 [tasks.test]
-run = "cargo test"
+depends = ["test:*"]
+description = "Run every test suite"
 
-[tasks.lint]
-description = "clippy (pedantic, warnings as errors) + rustfmt check"
-run = ["cargo clippy --all-targets -- -D warnings", "cargo fmt --check"]
-
-[tasks.fmt]
-run = "cargo fmt"
-
-[tasks.check]
-depends = ["lint", "test", "test-integration"]
-
-[tasks.test-integration]
+[tasks."test:scrut"]
 description = "Run the scrut end-to-end suites, one process per document"
 depends = ["build"]
 run = "export PATH=\"$PWD/target/release:$PATH\"; printf '%s\\n' tests/scrut/*.md | xargs -P0 -n1 scrut test"
@@ -34,3 +28,23 @@ run = "export PATH=\"$PWD/target/release:$PATH\"; printf '%s\\n' tests/scrut/*.m
 description = "Render the README previews into docs/preview"
 depends = ["build"]
 run = "docs/preview/render.sh"
+
+[tasks."loqui:gens"]
+description = "Install gens globally at the release gens.lock pins for the gens registry"
+run = '''
+version=$(sed -n '/^ *gens = {$/,/^ *},$/s/^ *tag = "v\([^"]*\)".*/\1/p' gens.lock)
+test -n "$version" || { echo 'loqui:gens: gens.lock pins no tag for the gens registry' >&2; exit 1; }
+MISE_LOCKED=0 mise use -g "github:srnnkls/gens@$version"
+'''
+
+[tasks."test:cargo"]
+description = "Run the Cargo workspace's tests"
+run = "cargo test --workspace"
+
+[hooks]
+postinstall = "hk install --mise"
+
+[settings]
+experimental = true
+lockfile = true
+lockfile_platforms = ["linux-x64", "macos-arm64"]
