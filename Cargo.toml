@@ -39,6 +39,11 @@ todo = "deny"
 undocumented_unsafe_blocks = "deny"
 unimplemented = "deny"
 unwrap_used = "warn"
+# I/O: a crate that performs it says so with `#![expect(…, reason = "…")]`.
+disallowed_methods = "deny"
+disallowed_types = "deny"
+print_stderr = "deny"
+print_stdout = "deny"
 
 [lints.rust]
 elided_lifetimes_in_paths = "warn"

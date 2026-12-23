@@ -22,20 +22,12 @@ description = "Run every test suite"
 [tasks."test:scrut"]
 description = "Run the scrut end-to-end suites, one process per document"
 depends = ["build"]
-run = "export PATH=\"$PWD/target/release:$PATH\"; printf '%s\\n' tests/scrut/*.md | xargs -P0 -n1 scrut test"
+run = "export PATH=\"${CARGO_TARGET_DIR:-$PWD/target}/release:$PATH\"; printf '%s\\n' tests/scrut/*.md | xargs -P0 -n1 scrut test"
 
 [tasks.preview]
 description = "Render the README previews into docs/preview"
 depends = ["build"]
 run = "docs/preview/render.sh"
-
-[tasks."loqui:gens"]
-description = "Install gens globally at the release gens.lock pins for the gens registry"
-run = '''
-version=$(sed -n '/^ *gens = {$/,/^ *},$/s/^ *tag = "v\([^"]*\)".*/\1/p' gens.lock)
-test -n "$version" || { echo 'loqui:gens: gens.lock pins no tag for the gens registry' >&2; exit 1; }
-MISE_LOCKED=0 mise use -g "github:srnnkls/gens@$version"
-'''
 
 [tasks."test:cargo"]
 description = "Run the Cargo workspace's tests"
