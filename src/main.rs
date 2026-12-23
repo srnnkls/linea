@@ -1,5 +1,12 @@
 //! Claude Code status line: reads the session JSON on stdin and prints one line of coloured fields fitted to the terminal width.
 
+#![expect(
+    clippy::disallowed_methods,
+    clippy::disallowed_types,
+    clippy::print_stdout,
+    reason = "binary: reads the session's surroundings and prints the line"
+)]
+
 mod child;
 mod config;
 mod events;

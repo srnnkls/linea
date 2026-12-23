@@ -14,19 +14,23 @@ jobs:
     env:
       MISE_LOCKED: "1"
       MISE_LOCKED_SCOPES: project
+      CARGO_INCREMENTAL: "0"
     runs-on: "${{ matrix.os }}"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: jdx/mise-action@3277a0f272901982804abc53abd93520db809be4 # v5.4.0
-      - run: "mise run loqui:gens"
+        with:
+          cache: "${{ runner.environment == 'github-hosted' }}"
+      - run: "MISE_LOCKED=0 mise use -g github:srnnkls/gens@0.4.2"
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0
+        if: "runner.environment == 'github-hosted'"
       - run: "hk check --all"
     strategy:
       fail-fast: false
       matrix:
         os:
           - ubuntu-latest
-          - macos-latest
+          - mini
     timeout-minutes: 30
