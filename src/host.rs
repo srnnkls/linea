@@ -59,22 +59,6 @@ impl Terminal {
     }
 }
 
-/// The hc terminal the session runs in.
-#[derive(Debug, Clone, PartialEq, Eq)]
-pub(crate) struct HcTerminal(pub String);
-
-impl HcTerminal {
-    /// The terminal, while the session runs inside an hc whose core is up.
-    pub(crate) fn observe(hc: &config::Hc) -> Option<Self> {
-        let live = var(&hc.socket).is_some_and(|socket| std::path::Path::new(&socket).exists());
-        if hc.enabled && live {
-            var(&hc.terminal).map(Self)
-        } else {
-            None
-        }
-    }
-}
-
 /// The environment, for templates to read; an entry that is not UTF-8 is left out.
 pub(crate) fn vars() -> BTreeMap<String, String> {
     env::vars_os()

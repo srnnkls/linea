@@ -159,6 +159,10 @@ pub(crate) struct Hc {
     pub terminal: String,
     /// Names the core's socket, which exists while hc runs.
     pub socket: String,
+    /// Names a background session's job directory.
+    pub job: String,
+    /// The label that carries the id of the session a terminal shows.
+    pub label: String,
 }
 
 /// Whether events go out when an emitting section's text changes, and where.
@@ -407,6 +411,8 @@ impl TryFrom<raw::Config> for Config {
                 enabled: raw.hc.enabled,
                 terminal: raw.hc.terminal,
                 socket: raw.hc.socket,
+                job: raw.hc.job,
+                label: raw.hc.label,
             },
             events: events(raw.events)?,
             claude: Claude {

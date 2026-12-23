@@ -30,6 +30,7 @@ let loqui = import loqui in
   scrut.environment = {
     CLAUDE_CODE_EFFORT_LEVEL = "",
     CLAUDE_CONFIG_DIR = "",
+    CLAUDE_JOB_DIR = "",
     HC_TERMINAL_ID = "",
     HC_TERMINAL_SOCKET = "",
     LINEA_CONFIG = "",
