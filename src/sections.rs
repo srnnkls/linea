@@ -8,8 +8,8 @@ use jiff::tz::TimeZone;
 use crate::{
     config::{Appearance, BuiltIn, Config, Icon, Source},
     format,
+    hc::HcTerminal,
     hooks::HookOutputs,
-    host::HcTerminal,
     line::Part,
     session::Session,
     template::Scope,
@@ -114,7 +114,7 @@ fn text(
             .map(|effort| effort.as_str().to_owned()),
         BuiltIn::Project => present(workspace.project.clone()),
         BuiltIn::Branch => present(workspace.branch.clone()),
-        BuiltIn::Terminal => hc_terminal.map(|HcTerminal(id)| id.clone()),
+        BuiltIn::Terminal => hc_terminal.map(|terminal| terminal.as_str().to_owned()),
         BuiltIn::Duration => present(format::elapsed(session.elapsed)),
         BuiltIn::Cache { format } => session
             .cache

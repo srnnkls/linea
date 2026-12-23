@@ -123,6 +123,8 @@ pub(crate) struct Hc {
     pub enabled: bool,
     pub terminal: String,
     pub socket: String,
+    pub job: String,
+    pub label: String,
 }
 
 #[derive(Debug, Deserialize)]

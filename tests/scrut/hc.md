@@ -38,6 +38,13 @@ $ HC_TERMINAL_SOCKET="$PWD/sock" line < session.json
 M Opus
 ```
 
+A background session inherits another session's terminal id. Without a terminal labelled with its own id, the section stays out.
+
+```scrut
+$ CLAUDE_JOB_DIR="$PWD/jobs/3765d2d4" HC_TERMINAL_ID=t7 HC_TERMINAL_SOCKET="$PWD/sock" line < session.json
+M Opus
+```
+
 `[hc]` names the variables.
 
 ```scrut

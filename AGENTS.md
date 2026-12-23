@@ -6,6 +6,8 @@ linea renders the Claude Code status line: it reads the session JSON on stdin an
 
 Functional core, imperative shell. `main` is the composition root: it reads each effect once into a domain value (`Terminal`, `Workspace`, `HcTerminal`, `HookOutputs`, the session's effective effort), then the line is a pure function of those values, the session and the configuration. Input is parsed into domain types at the boundary: the status JSON into `Session`, linea.toml into a `Config` whose sum types (`Source`, `Fit`, `Icon`, `Acknowledgement`) leave no invalid combination to check later, messages to detached children into typed structs.
 
+Which hc terminal shows a background session is decided by [limen](https://github.com/srnnkls/limen), which labels that terminal with the session's id. linea only looks the label up.
+
 ## Rules
 
 - No subprocess on the render path. Git goes through gix, time through jiff, the terminal through rustix.

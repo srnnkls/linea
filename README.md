@@ -167,6 +167,8 @@ Events are off by default. Enabled, sections with `emit = true` send an event wh
 enabled = true
 terminal = "HC_TERMINAL_ID"
 socket = "HC_TERMINAL_SOCKET"
+job = "CLAUDE_JOB_DIR"   # set in a background session, which inherits another session's terminal id
+label = "session.id"     # so its terminal is the one hc labels with its id; limen sets the label
 
 # Where the effort level comes from when the session reports none.
 [claude]

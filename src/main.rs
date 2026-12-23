@@ -11,6 +11,7 @@ mod child;
 mod config;
 mod events;
 mod format;
+mod hc;
 mod hooks;
 mod host;
 mod line;
@@ -26,12 +27,8 @@ use jiff::Timestamp;
 use serde_json::Value;
 
 use crate::{
-    hooks::HookOutputs,
-    host::{HcTerminal, Terminal},
-    sections::BuiltInTexts,
-    session::Session,
-    template::Scope,
-    workspace::Workspace,
+    hc::HcTerminal, hooks::HookOutputs, host::Terminal, sections::BuiltInTexts, session::Session,
+    template::Scope, workspace::Workspace,
 };
 
 /// A status line for Claude Code: reads the session's status JSON on stdin
@@ -90,7 +87,7 @@ fn status_line(raw: &str) -> String {
     let session = parsed.or_effort(|| host::effort(&config.claude));
     let terminal = Terminal::observe(config.mode);
     let workspace = Workspace::locate(&session.dir);
-    let hc_terminal = HcTerminal::observe(&config.hc);
+    let hc_terminal = HcTerminal::observe(&config.hc, &session.id);
     let outputs = HookOutputs::read(&config, &session, raw);
 
     let texts = BuiltInTexts::new(

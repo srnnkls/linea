@@ -46,6 +46,12 @@ pub(crate) struct PromptCache {
     pub misses: u64,
 }
 
+impl PartialEq<String> for SessionId {
+    fn eq(&self, id: &String) -> bool {
+        self.0 == *id
+    }
+}
+
 impl SessionId {
     pub(crate) fn is_empty(&self) -> bool {
         self.0.is_empty()
