@@ -8,9 +8,9 @@ release-plz = "0.4.3"
 "github:charmbracelet/freeze" = "0.2.2"
 "github:facebookincubator/scrut" = "0.4.3"
 cargo-deny = "0.22.0"
-jactionlint = "2.7.1"
 shellcheck = "0.11.0"
 uv = "0.13.9"
+arbitre = "3.1.0"
 
 [tasks.build]
 run = "cargo build --release"
