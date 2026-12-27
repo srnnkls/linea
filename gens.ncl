@@ -9,7 +9,7 @@ let loqui = import loqui in
 & loqui.common
 & {
   license.terms = 'Mit { holder = "Sören Nikolaus", year = "2026" },
-  hk.layers.linea.heavy.scrut = {
+  hk.hooks.check.steps.scrut = {
     glob = ["src/**/*.rs", "assets/**", "tests/scrut/*", "Cargo.toml", "Cargo.lock"],
     check = "mise run test:scrut",
   },
@@ -17,7 +17,7 @@ let loqui = import loqui in
 & loqui.ci
 & {
   github-actions.workflow.jobs.gate.strategy.matrix.os = ["ubuntu-latest", "mini"],
-  jactionlint.self-hosted-runner.labels = ["mini"],
+  arbitre.self-hosted-runner.labels = ["mini"],
 }
 & loqui.rust
 & {

@@ -1,6 +1,6 @@
 # Written by gens sync: what it wrote into each file, and where each value came from.
 {
-  ".github/jactionlint.yaml" = {
+  ".github/arbitre.yaml" = {
     record = {
       scheme = 'meros-1,
       entries = {
@@ -12,20 +12,16 @@
       ],
     },
     origins = {
-      "self-hosted-runner.labels[=\"mini\"]" = "jactionlint/jactionlint.outputs.\".github/jactionlint.yaml\".self-hosted-runner.labels",
+      "self-hosted-runner.labels[=\"mini\"]" = "arbitre/arbitre.outputs.\".github/arbitre.yaml\".self-hosted-runner.labels",
     },
     registries = {
-      jactionlint = {
+      arbitre = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     sources = {
       "self-hosted-runner.labels[=\"mini\"]" = 'project,
-    },
-    containers = {
-      self-hosted-runner = 'Members,
-      "self-hosted-runner.labels" = 'Set,
     },
     created = true,
   },
@@ -39,7 +35,7 @@
         "jobs.gate.env.MISE_LOCKED" = { owned = "391552c099c101b131feaf24c5795a6a15bc8ec82015424e0d2b4274a369a0bf" },
         "jobs.gate.env.MISE_LOCKED_SCOPES" = { owned = "471cacee86a419f75111098ba664eeb1e7db51b9436a9821c23851df5ed52c15" },
         "jobs.gate.runs-on" = { owned = "143aa7b7add26b5b9dac6a97b3c390d5c93105c52bf6bb961bd28bc38176114a" },
-        "jobs.gate.steps" = { owned = "c156579c770891e95969c963b78a66417f8c86767eaac7778c58b290848d30dd" },
+        "jobs.gate.steps" = { owned = "42de7dcb112638e81f58441b2fd397b554528bf2156b1facbf8ce962e9375e74" },
         "jobs.gate.strategy" = { owned = "374cdd68982bd66d31a13c4a339c6e2ed382affc8dab5c95ccdf65ad1e418890" },
         "jobs.gate.timeout-minutes" = { owned = "624b60c58c9d8bfb6ff1886c2fd605d2adeb6ea4da576068201b6c6958ce93f4" },
         name = { owned = "ef173e6ef1eadabebf697a84c0c819b54cd6176f87a2d15098eb6316e5d84b12" },
@@ -72,34 +68,27 @@
       },
     },
     origins = {
-      "concurrency.cancel-in-progress" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".concurrency.cancel-in-progress",
-      "concurrency.group" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".concurrency.group",
-      "jobs.gate.env.CARGO_INCREMENTAL" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.env.CARGO_INCREMENTAL",
-      "jobs.gate.env.MISE_LOCKED" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.env.MISE_LOCKED",
-      "jobs.gate.env.MISE_LOCKED_SCOPES" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.env.MISE_LOCKED_SCOPES",
-      "jobs.gate.runs-on" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.runs-on",
+      "concurrency.cancel-in-progress" = "github-actions/github-actions.workflow.concurrency.cancel-in-progress",
+      "concurrency.group" = "github-actions/github-actions.workflow.concurrency.group",
+      "jobs.gate.env.CARGO_INCREMENTAL" = "github-actions/github-actions.workflow.jobs.gate.env.CARGO_INCREMENTAL",
+      "jobs.gate.env.MISE_LOCKED" = "github-actions/github-actions.workflow.jobs.gate.env.MISE_LOCKED",
+      "jobs.gate.env.MISE_LOCKED_SCOPES" = "github-actions/github-actions.workflow.jobs.gate.env.MISE_LOCKED_SCOPES",
+      "jobs.gate.runs-on" = "github-actions/github-actions.workflow.jobs.gate.runs-on",
       "jobs.gate.steps" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.steps",
-      "jobs.gate.strategy" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.strategy",
-      "jobs.gate.timeout-minutes" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".jobs.gate.timeout-minutes",
-      name = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".name",
-      on = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".on",
-      "permissions.contents" = "github-actions/github-actions.outputs.\".github/workflows/ci.yml\".permissions.contents",
+      "jobs.gate.strategy" = "github-actions/github-actions.workflow.jobs.gate.strategy",
+      "jobs.gate.timeout-minutes" = "github-actions/github-actions.workflow.jobs.gate.timeout-minutes",
+      name = "github-actions/github-actions.workflow.name",
+      on = "github-actions/github-actions.workflow.on",
+      "permissions.contents" = "github-actions/github-actions.workflow.permissions.contents",
     },
     registries = {
       github-actions = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     sources = {
       "jobs.gate.strategy" = 'project,
-    },
-    containers = {
-      concurrency = 'Members,
-      jobs = 'Members,
-      "jobs.gate" = 'Members,
-      "jobs.gate.env" = 'Members,
-      permissions = 'Members,
     },
     adopted = [
       "concurrency.cancel-in-progress",
@@ -112,7 +101,7 @@
     registries = {
       release-plz = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     text = {
@@ -202,20 +191,11 @@
     registries = {
       cargo = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     sources = {
       "package.repository" = 'project,
-    },
-    containers = {
-      lints = 'Members,
-      "lints.clippy" = 'Members,
-      "lints.clippy.pedantic" = 'Members,
-      "lints.rust" = 'Members,
-      package = 'Members,
-      profile = 'Members,
-      "profile.dist" = 'Members,
     },
     adopted = [
       "lints.clippy.pedantic.priority",
@@ -229,7 +209,7 @@
     registries = {
       release-plz = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     text = {
@@ -415,12 +395,8 @@
     registries = {
       clippy = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
-    },
-    containers = {
-      disallowed-methods = 'Set,
-      disallowed-types = 'Set,
     },
     created = true,
   },
@@ -476,7 +452,7 @@
     registries = {
       cargo-deny = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     sources = {
@@ -486,15 +462,6 @@
       "licenses.allow[=\"MPL-2.0\"]" = 'project,
       "licenses.allow[=\"Unicode-3.0\"]" = 'project,
       "licenses.allow[=\"Zlib\"]" = 'project,
-    },
-    containers = {
-      advisories = 'Members,
-      bans = 'Members,
-      graph = 'Members,
-      licenses = 'Members,
-      "licenses.allow" = 'Set,
-      "licenses.private" = 'Members,
-      sources = 'Members,
     },
     created = true,
   },
@@ -543,27 +510,19 @@
     registries = {
       cargo-dist = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
-    },
-    containers = {
-      dist = 'Members,
-      "dist.github-custom-runners" = 'Members,
-      "dist.installers" = 'Set,
-      "dist.targets" = 'Set,
-      workspace = 'Members,
-      "workspace.members" = 'Set,
     },
   },
   "hk.pkl" = {
     registries = {
       hk = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     text = {
-      hash = "fe015024ffade02cf79a2222610629f3eaab35bee5b947f48bac99e9bcc5db11",
+      hash = "7ea1697d268dd2e463a41ad97db68ca0c65cb7ad83312a3e4cbf72843c82a36c",
       origin = "hk/hk.outputs.\"hk.pkl\"",
       source = 'project,
     },
@@ -581,10 +540,10 @@
         "tasks.\"test:cargo\".run" = { owned = "651cdd1f7c1c0c708de2e44d5dbe98ca6938e9e303ae8fe3e2bf704dbbf90a36" },
         "tasks.test.depends[=\"test:*\"]" = { owned = "7f99be9a0fcfe66dd13d5880341407a252bb8192c9b33ffc1434cec9839843c6" },
         "tasks.test.description" = { owned = "b92e650084b966e3007af37522cd4e76db61b293264ce28ddf0feeaf2911f89f" },
+        "tools.arbitre" = { owned = "536c8d78e8a0acbef96c0881c0b313c1dc7090176417df5982b2c7c82423ca16" },
         "tools.cargo-deny" = { owned = "a0da544d2b0b1d001c256a38b39250d37a5b8e6e62608c693d51f421a17a8e95" },
         "tools.cargo-dist" = { owned = "41c93615c8bead3eb0ae3269a530796acf4c051ac35e65b90f689a5efd1e5837" },
         "tools.hk" = { owned = "3b269e1ece970ba24802d56fa572af6ef4cd3bc14851156a20bd38ac16b527a0" },
-        "tools.jactionlint" = { owned = "4da3a32e407f0547e5f68742271d356c7f9e8fd6a02e1dff1f1c58a6310690e7" },
         "tools.release-plz" = { owned = "4ccc3c92dcf6ed2026a2d10791656df28d68faa3ea2a8547a29b23dbb489dacb" },
         "tools.rust.components[=\"clippy\"]" = { owned = "482ef9a35695c657b510617144e8a87426c68d0e0be2af63a7044739f9b7f62a" },
         "tools.rust.components[=\"rustfmt\"]" = { owned = "cf3b1b2730a49c48592c3c4251ca0bbc7ad3d564386c78806dcfdf3c2ead7a07" },
@@ -602,7 +561,7 @@
       ],
     },
     origins = {
-      "hooks.postinstall" = "mise/mise.hooks.postinstall",
+      "hooks.postinstall" = "hk/hk.mise.hooks.postinstall",
       "settings.experimental" = "mise/mise.settings.experimental",
       "settings.lockfile" = "mise/mise.settings.lockfile",
       "settings.lockfile_platforms[=\"linux-x64\"]" = "mise/mise.settings.lockfile_platforms",
@@ -611,10 +570,10 @@
       "tasks.\"test:cargo\".run" = "mise/mise.tasks.\"test:cargo\".run",
       "tasks.test.depends[=\"test:*\"]" = "mise/mise.tasks.test.depends",
       "tasks.test.description" = "mise/mise.tasks.test.description",
+      "tools.arbitre" = "mise/mise.tools.arbitre",
       "tools.cargo-deny" = "mise/mise.tools.cargo-deny",
       "tools.cargo-dist" = "mise/mise.tools.cargo-dist",
-      "tools.hk" = "mise/mise.tools.hk",
-      "tools.jactionlint" = "mise/mise.tools.jactionlint",
+      "tools.hk" = "hk/hk.mise.tools.hk",
       "tools.release-plz" = "mise/mise.tools.release-plz",
       "tools.rust.components[=\"clippy\"]" = "mise/mise.tools.rust.components",
       "tools.rust.components[=\"rustfmt\"]" = "mise/mise.tools.rust.components",
@@ -623,23 +582,14 @@
       "tools.uv" = "mise/mise.tools.uv",
     },
     registries = {
+      hk = {
+        registry = "loqui",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
+      },
       mise = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
-    },
-    containers = {
-      hooks = 'Members,
-      settings = 'Members,
-      "settings.lockfile_platforms" = 'Set,
-      tasks = 'Members,
-      "tasks.\"loqui:gens\"" = 'Members,
-      "tasks.\"test:cargo\"" = 'Members,
-      "tasks.test" = 'Members,
-      "tasks.test.depends" = 'Set,
-      tools = 'Members,
-      "tools.rust" = 'Members,
-      "tools.rust.components" = 'Set,
     },
   },
   "release-plz.toml" = {
@@ -663,11 +613,8 @@
     registries = {
       release-plz = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
-    },
-    containers = {
-      workspace = 'Members,
     },
   },
   "rust-toolchain.toml" = {
@@ -691,12 +638,8 @@
     registries = {
       cargo = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
-    },
-    containers = {
-      toolchain = 'Members,
-      "toolchain.components" = 'Set,
     },
     created = true,
   },
@@ -719,7 +662,7 @@
     registries = {
       rustfmt = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     created = true,
@@ -728,7 +671,7 @@
     registries = {
       scrut = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     text = {
@@ -741,7 +684,7 @@
     registries = {
       scrut = {
         registry = "loqui",
-        commit = "2dc8238cdd3ac64e3ec02acf45e0cf5117d32a03",
+        commit = "9a8402588d3ea84b6e66a3d5b35cf9adc2126cc7",
       },
     },
     text = {
