@@ -177,34 +177,40 @@ fn interface_style() -> Appearance {
 /// The freedesktop settings portal's `color-scheme`: 1 prefers dark, 2 light, 0 neither.
 #[cfg(target_os = "linux")]
 fn desktop_appearance() -> Option<Appearance> {
-    use zbus::{blocking::connection::Builder, zvariant::Value};
+    use zbus::{OwnedVariant, Variant, connection::Builder};
 
-    fn scheme(value: &Value<'_>) -> Option<u32> {
+    fn scheme(value: &Variant<'_>) -> Option<u32> {
         match value {
-            Value::U32(scheme) => Some(*scheme),
-            Value::Value(inner) => scheme(inner),
+            Variant::U32(scheme) => Some(*scheme),
+            Variant::Variant(inner) => scheme(inner),
             _ => None,
         }
     }
 
-    let connection = Builder::session()
-        .ok()?
-        .method_timeout(std::time::Duration::from_millis(200))
-        .build()
-        .ok()?;
-    let read = |method| {
-        connection
-            .call_method(
-                Some("org.freedesktop.portal.Desktop"),
-                "/org/freedesktop/portal/desktop",
-                Some("org.freedesktop.portal.Settings"),
-                method,
-                &("org.freedesktop.appearance", "color-scheme"),
-            )
-            .ok()
-    };
-    let reply = read("ReadOne").or_else(|| read("Read"))?;
-    let value: zbus::zvariant::OwnedValue = reply.body().deserialize().ok()?;
+    let value = zbus::block_on(async {
+        let connection = Builder::session()
+            .method_timeout(std::time::Duration::from_millis(200))
+            .build()
+            .await
+            .ok()?;
+        let read = async |method| {
+            connection
+                .call_method(
+                    Some("org.freedesktop.portal.Desktop"),
+                    "/org/freedesktop/portal/desktop",
+                    Some("org.freedesktop.portal.Settings"),
+                    method,
+                    &("org.freedesktop.appearance", "color-scheme"),
+                )
+                .await
+                .ok()
+        };
+        let reply = match read("ReadOne").await {
+            Some(reply) => reply,
+            None => read("Read").await?,
+        };
+        reply.body().deserialize::<OwnedVariant>().ok()
+    })?;
     match scheme(&value)? {
         1 => Some(Appearance::Dark),
         2 => Some(Appearance::Light),
