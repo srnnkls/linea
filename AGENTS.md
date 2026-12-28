@@ -13,7 +13,7 @@ Which hc terminal shows a background session is decided by [limen](https://githu
 - No subprocess on the render path. Git goes through gix, time through jiff, the terminal through rustix.
 - `assets/config/default.toml` is the output contract: section order, icons, colours and fits. A change to it is a `feat` or `fix`, never a refactor.
 - Anything tied to a machine or another tool belongs in the configuration, with its current behaviour as the default.
-- Rust style: `henia show loqui.languages.rust`.
+- Rust style: [loqui's Rust guide](https://github.com/srnnkls/loqui/blob/main/guides/rust/README.md).
 
 ## Commands
 
