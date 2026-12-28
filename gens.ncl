@@ -9,6 +9,12 @@ let loqui = import loqui in
   },
 }
 & loqui.common
+& loqui.agents
+& {
+  # The package only lints; it sets up no harness.
+  henia.harnesses = [],
+  satz.reading-paths.project = ["AGENTS.md"],
+}
 & {
   license.terms = 'Mit { holder = "Sören Nikolaus", year = "2026" },
   hk.hooks.check.steps.scrut = {

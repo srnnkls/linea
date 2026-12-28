@@ -29,6 +29,15 @@ local data = ###"""
         "check": "gens sync --check",
         "fix": "gens sync"
       },
+      "henia": {
+        "check": "git ls-files -z -- ':(glob)README.md' ':(glob)docs/**/*.md' ':(glob)AGENTS.md' | xargs -0 -r henia lint --strict --disable unused-component",
+        "glob": [
+          "README.md",
+          "docs/**/*.md",
+          "AGENTS.md",
+          "henia.toml"
+        ]
+      },
       "rust-clippy": {
         "check": "cargo clippy --workspace --all-targets -- -D warnings",
         "glob": [
@@ -71,6 +80,32 @@ local data = ###"""
           "**/*.rs",
           "**/Cargo.toml",
           "Cargo.lock"
+        ]
+      },
+      "satz-docs": {
+        "check": "git ls-files -z -- ':(glob)README.md' ':(glob)docs/**/*.md' | xargs -0 -r satz lint --strict --disable over-budget",
+        "exclude": [],
+        "glob": [
+          "README.md",
+          "docs/**/*.md",
+          "satz.toml",
+          ".satz/lint/**/*.md"
+        ]
+      },
+      "satz-project": {
+        "check": "git ls-files -z -- ':(glob)AGENTS.md' | xargs -0 -r satz lint --strict",
+        "exclude": [],
+        "glob": [
+          "AGENTS.md",
+          "satz.toml",
+          ".satz/lint/**/*.md"
+        ]
+      },
+      "satz-rules": {
+        "check": "satz lint test",
+        "glob": [
+          ".satz/lint/**/*.md",
+          "satz.toml"
         ]
       },
       "scrut": {
@@ -173,6 +208,15 @@ local data = ###"""
         "check": "gens sync --check",
         "fix": "gens sync"
       },
+      "henia": {
+        "check": "git ls-files -z -- ':(glob)README.md' ':(glob)docs/**/*.md' ':(glob)AGENTS.md' | xargs -0 -r henia lint --strict --disable unused-component",
+        "glob": [
+          "README.md",
+          "docs/**/*.md",
+          "AGENTS.md",
+          "henia.toml"
+        ]
+      },
       "rust-clippy": {
         "check": "cargo clippy --workspace --all-targets -- -D warnings",
         "glob": [
@@ -199,6 +243,32 @@ local data = ###"""
           "**/*.rs",
           "**/Cargo.toml",
           "Cargo.lock"
+        ]
+      },
+      "satz-docs": {
+        "check": "git ls-files -z -- ':(glob)README.md' ':(glob)docs/**/*.md' | xargs -0 -r satz lint --strict --disable over-budget",
+        "exclude": [],
+        "glob": [
+          "README.md",
+          "docs/**/*.md",
+          "satz.toml",
+          ".satz/lint/**/*.md"
+        ]
+      },
+      "satz-project": {
+        "check": "git ls-files -z -- ':(glob)AGENTS.md' | xargs -0 -r satz lint --strict",
+        "exclude": [],
+        "glob": [
+          "AGENTS.md",
+          "satz.toml",
+          ".satz/lint/**/*.md"
+        ]
+      },
+      "satz-rules": {
+        "check": "satz lint test",
+        "glob": [
+          ".satz/lint/**/*.md",
+          "satz.toml"
         ]
       },
       "tool-lock": {
